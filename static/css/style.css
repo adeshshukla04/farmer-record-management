@@ -1,0 +1,157 @@
+/* 
+==================================================
+Farmer Record Management System - Custom Styles
+==================================================
+*/
+
+:root {
+    --primary-color: #198754;
+    --primary-hover: #157347;
+    --primary-dark: #0f5132;
+    --accent-gradient: linear-gradient(135deg, #198754 0%, #157347 50%, #0f5132 100%);
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+    --transition-smooth: all 0.25s ease-in-out;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #2b3035;
+    background-color: #f8faf9 !important;
+}
+
+/* Brand styling */
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Hero Banner on Dashboard */
+.hero-banner {
+    background: var(--accent-gradient);
+    box-shadow: 0 10px 25px rgba(25, 135, 84, 0.25) !important;
+    position: relative;
+    border: none;
+}
+
+.hero-icon-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+/* Stat Cards */
+.stat-card {
+    transition: var(--transition-smooth);
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-hover-shadow) !important;
+}
+
+.stat-icon-wrapper {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tracking-wide {
+    letter-spacing: 0.05em;
+}
+
+/* Profile Header Card */
+.profile-header-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f9fbf9 100%);
+    border: 1px solid rgba(25, 135, 84, 0.15) !important;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    background: var(--accent-gradient) !important;
+}
+
+/* Table Styling */
+.custom-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.custom-table th {
+    font-size: 0.825rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: #495057;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.custom-table td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.custom-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #f6faf7;
+}
+
+.hover-primary {
+    transition: color 0.15s ease;
+}
+
+.hover-primary:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Crop pill tags */
+.crop-pill {
+    transition: var(--transition-smooth);
+}
+
+.crop-pill:hover {
+    background-color: #e8f5e9 !important;
+    border-color: #a3e9a4 !important;
+    color: #1b5e20 !important;
+    transform: translateY(-1px);
+}
+
+/* Form Controls */
+.form-control:focus, .form-select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.18);
+}
+
+.form-label {
+    margin-bottom: 0.35rem;
+}
+
+/* Buttons */
+.btn {
+    transition: var(--transition-smooth);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}

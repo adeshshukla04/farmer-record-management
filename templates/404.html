@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Page Not Found &bull; Farmer Record Management{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="card border-0 shadow-sm rounded-4 p-5 mx-auto" style="max-width: 600px;">
+        <div class="display-1 text-success fw-bold mb-3">404</div>
+        <h3 class="fw-bold mb-2">Farmer Record or Page Not Found</h3>
+        <p class="text-muted mb-4">The page or farmer profile you are looking for does not exist or may have been removed.</p>
+        <div class="d-flex justify-content-center gap-2">
+            <a href="{{ url_for('index') }}" class="btn btn-success fw-semibold">
+                <i class="bi bi-house-door me-1"></i> Go to Dashboard
+            </a>
+            <a href="{{ url_for('list_farmers') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-people me-1"></i> Farmers Directory
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Register New Farmer &bull; Farmer Record Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    
+    <!-- Breadcrumb & Header -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2 small">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('list_farmers') }}" class="text-decoration-none">Farmers Directory</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Add Farmer</li>
+                </ol>
+            </nav>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                        <i class="bi bi-person-plus-fill text-success"></i> Add New Farmer Record
+                    </h2>
+                    <p class="text-muted small mb-0">Fill in the farmer details below to register a new profile into the system.</p>
+                </div>
+                <a href="{{ url_for('list_farmers') }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Directory
+                </a>
+            </div>
+
+            <!-- Form Card -->
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-success text-white py-3 px-4">
+                    <h5 class="card-title mb-0 fw-semibold fs-6">
+                        <i class="bi bi-card-checklist me-2"></i> Farmer Registration Details
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <form action="{{ url_for('add_farmer') }}" method="POST" novalidate>
+                        
+                        <!-- Section: Personal Information -->
+                        <h6 class="fw-bold text-success text-uppercase small tracking-wide border-bottom pb-2 mb-3">
+                            <i class="bi bi-person-lines-fill me-1"></i> 1. Personal & Contact Information
+                        </h6>
+
+                        <div class="row g-3 mb-4">
+                            <!-- Full Name -->
+                            <div class="col-md-12">
+                                <label for="name" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                    <input type="text" class="form-control {% if errors.name %}is-invalid{% endif %}" id="name" name="name" placeholder="e.g. Ramesh Patel" value="{{ form.name }}" required>
+                                    {% if errors.name %}
+                                        <div class="invalid-feedback">{{ errors.name }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="form-text small text-muted">Enter the farmer's full legal name.</div>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                                    <input type="tel" class="form-control {% if errors.phone %}is-invalid{% endif %}" id="phone" name="phone" placeholder="e.g. +91 98765 43210" value="{{ form.phone }}" required>
+                                    {% if errors.phone %}
+                                        <div class="invalid-feedback">{{ errors.phone }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">Email Address <span class="text-muted fw-normal small">(Optional)</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control {% if errors.email %}is-invalid{% endif %}" id="email" name="email" placeholder="e.g. ramesh@example.com" value="{{ form.email }}">
+                                    {% if errors.email %}
+                                        <div class="invalid-feedback">{{ errors.email }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="col-md-12">
+                                <label for="location" class="form-label fw-semibold">Location / District / State <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
+                                    <input type="text" class="form-control {% if errors.location %}is-invalid{% endif %}" id="location" name="location" placeholder="e.g. Nashik, Maharashtra" value="{{ form.location }}" required>
+                                    {% if errors.location %}
+                                        <div class="invalid-feedback">{{ errors.location }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Farm & Agricultural Details -->
+                        <h6 class="fw-bold text-success text-uppercase small tracking-wide border-bottom pb-2 mb-3">
+                            <i class="bi bi-tree me-1"></i> 2. Agricultural & Farm Specifications
+                        </h6>
+
+                        <div class="row g-3 mb-4">
+                            <!-- Crop Type -->
+                            <div class="col-md-6">
+                                <label for="crop_type" class="form-label fw-semibold">Primary Crop Cultivated <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-flower1"></i></span>
+                                    <input list="cropSuggestions" class="form-control {% if errors.crop_type %}is-invalid{% endif %}" id="crop_type" name="crop_type" placeholder="Select or type crop name" value="{{ form.crop_type }}" required>
+                                    <datalist id="cropSuggestions">
+                                        <option value="Wheat">
+                                        <option value="Rice">
+                                        <option value="Cotton">
+                                        <option value="Sugarcane">
+                                        <option value="Maize">
+                                        <option value="Soybean">
+                                        <option value="Grapes">
+                                        <option value="Tea">
+                                        <option value="Coffee">
+                                        <option value="Pulses">
+                                        <option value="Mustard">
+                                        <option value="Groundnut">
+                                    </datalist>
+                                    {% if errors.crop_type %}
+                                        <div class="invalid-feedback">{{ errors.crop_type }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="form-text small text-muted">Choose from suggested crops or enter a new one.</div>
+                            </div>
+
+                            <!-- Farm Size -->
+                            <div class="col-md-6">
+                                <label for="farm_size" class="form-label fw-semibold">Farm Size (in Acres) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-aspect-ratio"></i></span>
+                                    <input type="number" step="0.01" min="0.01" max="100000" class="form-control {% if errors.farm_size %}is-invalid{% endif %}" id="farm_size" name="farm_size" placeholder="e.g. 12.5" value="{{ form.farm_size }}" required>
+                                    <span class="input-group-text bg-light">Acres</span>
+                                    {% if errors.farm_size %}
+                                        <div class="invalid-feedback">{{ errors.farm_size }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Registration Date -->
+                            <div class="col-md-6">
+                                <label for="registration_date" class="form-label fw-semibold">Registration Date <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-calendar-date"></i></span>
+                                    <input type="date" class="form-control {% if errors.registration_date %}is-invalid{% endif %}" id="registration_date" name="registration_date" value="{{ form.registration_date or today }}" required>
+                                    {% if errors.registration_date %}
+                                        <div class="invalid-feedback">{{ errors.registration_date }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="d-flex justify-content-end align-items-center gap-2 pt-3 border-top">
+                            <a href="{{ url_for('list_farmers') }}" class="btn btn-light px-4">Cancel</a>
+                            <button type="submit" class="btn btn-success fw-semibold px-4">
+                                <i class="bi bi-check2-circle me-1"></i> Register Farmer
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
